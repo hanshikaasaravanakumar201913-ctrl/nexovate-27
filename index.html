@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NEXOVATE'27 — National-Level Technical Symposium by the Department of Computer Science and Design, Kongu Engineering College, Perundurai." />
+  <title>NEXOVATE'27 — Code Becomes Design | KEC CSD Symposium</title>
+
+  <!-- Google Fonts: Syne (700/800), Instrument Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Custom Cursor (disabled automatically on touch devices) -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true">
+    <span class="cursor-label"></span>
+  </div>
+
+  <!-- ======================================================================
+       PRELOADER (~2.6s total: ease 0->100, hold 0.3s, smooth wipe)
+       ====================================================================== -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading NEXOVATE'27">
+    <div class="preloader-inner">
+      <div class="preloader-logo-wrap">
+        <span class="logo-chip logo-chip--preloader">
+          <img
+            src="assets/logos/kec.png"
+            alt="Kongu Engineering College"
+            width="864"
+            height="333"
+            loading="eager"
+            class="logo-img logo-img--kec"
+          />
+        </span>
+      </div>
+
+      <div class="preloader-center">
+        <p class="preloader-kicker">Department of Computer Science and Design</p>
+        <div class="preloader-counter-row">
+          <span class="preloader-wordmark">NEXOVATE'27</span>
+          <span class="preloader-percent" id="preloaderPercent">00</span>
+        </div>
+        <div class="preloader-track" aria-hidden="true">
+          <div class="preloader-bar" id="preloaderBar"></div>
+        </div>
+      </div>
+
+      <div class="preloader-footer">
+        <span>Code becomes design</span>
+        <span>Perundurai &middot; 638 060</span>
+      </div>
+    </div>
+    <div class="preloader-accent-strip" aria-hidden="true"></div>
+  </div>
+
+  <!-- ======================================================================
+       TOP BAR (Light Mint + Lagoon Text + Thin Lagoon Border)
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a
+        href="#hero"
+        class="header-logos"
+        aria-label="NEXOVATE'27 Home — Kongu Engineering College, CSDA, CDCC"
+        data-cursor="Home"
+      >
+        <span class="logo-chip logo-chip--kec magnetic-target" data-magnetic-strength="0.16">
+          <img
+            src="assets/logos/kec.png"
+            alt="Kongu Engineering College"
+            width="864"
+            height="333"
+            loading="eager"
+            class="logo-img logo-img--kec"
+          />
+        </span>
+        <span class="logo-divider" aria-hidden="true"></span>
+        <span class="logo-chip logo-chip--square magnetic-target" data-magnetic-strength="0.2">
+          <img
+            src="assets/logos/csda.png"
+            alt="CSDA"
+            width="200"
+            height="200"
+            loading="eager"
+            class="logo-img logo-img--square"
+          />
+        </span>
+        <span class="logo-chip logo-chip--square magnetic-target" data-magnetic-strength="0.2">
+          <img
+            src="assets/logos/cdcc.png"
+            alt="CDCC"
+            width="154"
+            height="154"
+            loading="eager"
+            class="logo-img logo-img--square"
+          />
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list" id="headerNavList"></ul>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="#register"
+          id="headerRegisterBtn"
+          class="btn btn--marigold btn--liquid magnetic-target header-cta"
+          data-cursor="Register"
+          data-magnetic-strength="0.2"
+        >
+          <span class="btn-fill" aria-hidden="true"></span>
+          <span class="btn-label">
+            <span>Register</span>
+            <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2.5 11.5L11.5 2.5M11.5 2.5H4.5M11.5 2.5V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+            </svg>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Open navigation menu"
+          data-cursor="Menu"
+        >
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <p class="mobile-drawer-label">Navigation</p>
+      <ul class="mobile-nav-list" id="mobileNavList"></ul>
+      <div class="mobile-drawer-footer">
+        <a
+          href="#register"
+          id="mobileRegisterBtn"
+          class="btn btn--marigold btn--liquid btn--full"
+        >
+          <span class="btn-fill" aria-hidden="true"></span>
+          <span class="btn-label">Register Now</span>
+        </a>
+        <p class="mobile-drawer-meta" id="mobileDrawerMeta"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN CONTENT — Pure Alternating Light Mint Theme (#E3F1EA <-> #F4FAF7)
+       ====================================================================== -->
+  <main id="main-content">
+    <!-- ====================================================================
+         1. HERO (#E3F1EA Mint) — Pure Poster Layout
+         Big NEXOVATE'27 title, "Code becomes design.", date card, countdown.
+         ==================================================================== -->
+    <section class="hero" id="hero" aria-label="NEXOVATE'27">
+      <div class="poster-canvas" id="posterCanvas">
+        <!-- Corner Registration Marks -->
+        <div class="poster-crop poster-crop--tl" aria-hidden="true"></div>
+        <div class="poster-crop poster-crop--tr" aria-hidden="true"></div>
+        <div class="poster-crop poster-crop--bl" aria-hidden="true"></div>
+        <div class="poster-crop poster-crop--br" aria-hidden="true"></div>
+
+        <!-- Subtle Vertical Editorial Grid Lines -->
+        <div class="poster-grid" aria-hidden="true">
+          <span class="poster-grid-v poster-grid-v--1"></span>
+          <span class="poster-grid-v poster-grid-v--2"></span>
+        </div>
+
+        <!-- Flat Geometric Shapes (tucked strictly in outer corners, gentle mouse parallax on desktop) -->
+        <div class="poster-shapes" id="posterShapes" aria-hidden="true">
+          <div class="p-shape p-shape--arc" data-parallax="22"></div>
+          <div class="p-shape p-shape--coral-bar" data-parallax="-16"></div>
+          <div class="p-shape p-shape--ring" data-parallax="16"></div>
+          <div class="p-shape p-shape--dots" data-parallax="-12">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+          <div class="p-shape p-shape--diamond" data-parallax="24">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 2L30 18L46 24L30 30L24 46L18 30L2 24L18 18L24 2Z" fill="#0A3A40" />
+            </svg>
+          </div>
+          <div class="p-shape p-shape--cross" data-parallax="-18">
+            <span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Poster Inner Content -->
+        <div class="poster-inner" id="posterInner">
+          <div class="poster-top-row hero-reveal">
+            <div class="poster-edition-stamp">
+              <span class="stamp-tag">NATIONAL</span>
+              <span class="stamp-year">2027</span>
+            </div>
+          </div>
+
+          <div class="poster-hero-center">
+            <div class="poster-eyebrow hero-reveal">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span id="posterDeptLabel">Department of Computer Science and Design</span>
+              <span class="eyebrow-sep" aria-hidden="true">/</span>
+              <span class="eyebrow-orgs">CSDA &times; CDCC</span>
+            </div>
+
+            <h1
+              class="poster-title hero-reveal"
+              id="posterTitle"
+              aria-label="NEXOVATE'27"
+            >
+              <span class="sr-only">NEXOVATE'27</span>
+            </h1>
+
+            <div class="poster-subtitle-row hero-reveal">
+              <p class="poster-tagline" id="posterTagline">Code becomes design.</p>
+              <p class="poster-symp-type" id="posterType">National-Level Technical Symposium</p>
+            </div>
+          </div>
+
+          <!-- Date Card + Countdown Card -->
+          <div class="poster-meta-strip hero-reveal">
+            <div class="poster-date-badge">
+              <span class="date-badge-label">EVENT DATE</span>
+              <span class="date-badge-value" id="posterDateValue">TBA</span>
+              <span class="date-badge-loc" id="posterLocationValue">Perundurai, Erode - 638 060</span>
+            </div>
+
+            <div class="poster-countdown" id="heroCountdown" aria-live="polite"></div>
+          </div>
+
+          <!-- Hero Action Row -->
+          <div class="poster-bottom-row hero-reveal">
+            <div class="poster-cta-group">
+              <a
+                href="#events"
+                class="btn btn--outline-lagoon btn--liquid magnetic-target"
+                data-cursor="View"
+                data-magnetic-strength="0.18"
+              >
+                <span class="btn-fill" aria-hidden="true"></span>
+                <span class="btn-label">
+                  <span>Explore Events</span>
+                  <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M7 2V12M7 12L2.5 7.5M7 12L11.5 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+                  </svg>
+                </span>
+              </a>
+
+              <a
+                href="#register"
+                id="posterRegisterBtn"
+                class="btn btn--coral btn--liquid magnetic-target"
+                data-cursor="Register"
+                data-magnetic-strength="0.18"
+              >
+                <span class="btn-fill" aria-hidden="true"></span>
+                <span class="btn-label">
+                  <span>Register Now</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. EVENTS SECTION (#F4FAF7 Soft Mint)
+         ==================================================================== -->
+    <section class="section section--soft" id="events" aria-labelledby="eventsHeading">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-heading reveal-text" id="eventsHeading">
+            Events
+          </h2>
+          <p class="section-lead">
+            Six challenges spanning code, design, research, strategy, and wit. Select any event to open the full rulebook, team guidelines, and registration link.
+          </p>
+        </div>
+
+        <div class="events-group" id="technicalEventsGroup">
+          <div class="events-group-head">
+            <div class="events-group-title-wrap">
+              <span class="group-marker group-marker--marigold" aria-hidden="true"></span>
+              <h3 class="events-group-title">Technical</h3>
+            </div>
+            <span class="group-count-chip" id="techCountChip">3 Events</span>
+          </div>
+          <div class="events-grid" id="technicalEventsGrid"></div>
+        </div>
+
+        <div class="events-group" id="nonTechnicalEventsGroup">
+          <div class="events-group-head">
+            <div class="events-group-title-wrap">
+              <span class="group-marker group-marker--coral" aria-hidden="true"></span>
+              <h3 class="events-group-title">Non-Technical</h3>
+            </div>
+            <span class="group-count-chip" id="nonTechCountChip">3 Events</span>
+          </div>
+          <div class="events-grid" id="nonTechnicalEventsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. REGISTRATION SECTION (#E3F1EA Mint)
+         Built-in DEMO FORM when embedUrl is empty, OR live Google Form iframe
+         when registration.embedUrl is set in js/data.js.
+         ==================================================================== -->
+    <section class="section section--mint" id="register" aria-labelledby="registerHeading">
+      <div class="section-container">
+        <div class="section-header section-header--split">
+          <div>
+            <h2 class="section-heading reveal-text" id="registerHeading">
+              Register
+            </h2>
+            <p class="section-lead" id="registerIntro">
+              Each participant must fill the form and pay individually. Teams coordinate by entering the exact same unique team name.
+            </p>
+          </div>
+
+          <div class="deadline-card">
+            <span class="deadline-label">Registration Deadline</span>
+            <span class="deadline-value" id="registerDeadlineValue">TBA</span>
+            <span class="deadline-note">Individual fill &amp; payment required</span>
+          </div>
+        </div>
+
+        <!-- 3 "How it works" Steps -->
+        <div class="steps-row" id="registerStepsRow"></div>
+
+        <!-- Registration Layout: Info Aside + Dynamic Form Area -->
+        <div class="register-layout">
+          <div class="register-aside">
+            <div class="notice-card">
+              <span class="notice-chip">Important</span>
+              <h3 class="notice-title">One form per participant</h3>
+              <p class="notice-copy" id="registerIndividualNote">
+                Each participant must fill the form and pay individually.
+              </p>
+              <p class="notice-copy notice-copy--secondary" id="registerEmailNote">
+                Further details like the WhatsApp group invite and NEXOVATE ID will be shared by email.
+              </p>
+            </div>
+
+            <div class="notice-card notice-card--compact">
+              <span class="notice-meta-label">Need Help?</span>
+              <p class="notice-copy notice-copy--secondary" style="margin-top:0.35rem;">
+                Reach the event coordinators anytime before the deadline.
+              </p>
+              <ul class="aside-contact-list" id="registerContactsList"></ul>
+            </div>
+          </div>
+
+          <!-- Dynamic Form Area: Demo Form OR Live Google Form -->
+          <div class="register-form-column">
+            <!-- A. DEMO FORM (shown when registration.embedUrl is empty) -->
+            <div class="form-area" id="demoFormWrapper">
+              <div class="demo-tag-row">
+                <span class="demo-tag">DEMO FORM</span>
+                <span class="demo-progress-text" id="demoProgressText">0 of 8 completed</span>
+              </div>
+
+              <div class="demo-form-card">
+                <!-- Smooth GPU transform scaleX progress bar -->
+                <div class="demo-progress-track" aria-hidden="true">
+                  <div class="demo-progress-bar" id="demoProgressBar"></div>
+                </div>
+
+                <!-- Form View -->
+                <form id="demoRegistrationForm" class="demo-form" novalidate>
+                  <div class="demo-form-grid">
+                    <!-- Name -->
+                    <div class="field-group">
+                      <label class="field-label" for="regName">
+                        Name <span class="field-req" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="regName"
+                        name="name"
+                        class="field-input"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                      />
+                      <span class="field-error" id="err-name" role="alert"></span>
+                    </div>
+
+                    <!-- Event Dropdown (populated from data.js) -->
+                    <div class="field-group">
+                      <label class="field-label" for="regEvent">
+                        Event <span class="field-req" aria-hidden="true">*</span>
+                      </label>
+                      <select id="regEvent" name="event" class="field-input field-select" required>
+                        <option value="">Select an event</option>
+                      </select>
+                      <span class="field-error" id="err-event" role="alert"></span>
+                    </div>
+
+                    <!-- Team Name -->
+                    <div class="field-group field-group--wide">
+                      <label class="field-label" for="regTeamName">
+                        Team Name <span class="field-req" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="regTeamName"
+                        name="teamName"
+                        class="field-input"
+                        placeholder="Enter a unique team name"
+                        required
+                      />
+                      <span class="field-helper">
+                        Make sure your team's name is unique. All teammates should enter the same team name.
+                      </span>
+                      <span class="field-error" id="err-teamName" role="alert"></span>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="field-group field-group--wide">
+                      <label class="field-label" for="regEmail">
+                        Email Address <span class="field-req" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        id="regEmail"
+                        name="email"
+                        class="field-input"
+                        placeholder="you@college.edu"
+                        autocomplete="email"
+                        required
+                      />
+                      <span class="field-helper">
+                        Further details like the WhatsApp group invite and NEXOVATE ID will be shared by email.
+                      </span>
+                      <span class="field-error" id="err-email" role="alert"></span>
+                    </div>
+
+                    <!-- Mobile Number -->
+                    <div class="field-group">
+                      <label class="field-label" for="regMobile">
+                        Mobile Number <span class="field-req" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        type="tel"
+                        id="regMobile"
+                        name="mobile"
+                        class="field-input"
+                        placeholder="10-digit mobile number"
+                        inputmode="numeric"
+                        autocomplete="tel"
+                        required
+                      />
+                      <span class="field-helper">WhatsApp number is preferred.</span>
+                      <span class="field-error" id="err-mobile" role="alert"></span>
+                    </div>
+
+                    <!-- Institute -->
+                    <div class="field-group">
+                      <label class="field-label" for="regInstitute">
+                        Name of the Institute <span class="field-req" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="regInstitute"
+                        name="institute"
+                        class="field-input"
+                        placeholder="College / University name"
+                        autocomplete="organization"
+                        required
+                      />
+                      <span class="field-error" id="err-institute" role="alert"></span>
+                    </div>
+
+                    <!-- Department -->
+                    <div class="field-group">
+                      <label class="field-label" for="regDepartment">
+                        Department <span class="field-req" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="regDepartment"
+                        name="department"
+                        class="field-input"
+                        placeholder="e.g., Computer Science and Design"
+                        required
+                      />
+                      <span class="field-error" id="err-department" role="alert"></span>
+                    </div>
+
+                    <!-- Year of Study (I, II, III, IV chunky selectable chips) -->
+                    <div class="field-group">
+                      <span class="field-label" id="yearGroupLabel">
+                        Year of Study <span class="field-req" aria-hidden="true">*</span>
+                      </span>
+                      <div
+                        class="year-chips"
+                        id="regYearChips"
+                        role="radiogroup"
+                        aria-labelledby="yearGroupLabel"
+                      ></div>
+                      <input type="hidden" id="regYearValue" name="year" value="" />
+                      <span class="field-error" id="err-year" role="alert"></span>
+                    </div>
+                  </div>
+
+                  <div class="demo-form-actions">
+                    <button
+                      type="submit"
+                      class="btn btn--marigold btn--liquid btn--lg btn--full-sm"
+                      id="demoSubmitBtn"
+                      data-cursor="Submit"
+                    >
+                      <span class="btn-fill" aria-hidden="true"></span>
+                      <span class="btn-label">
+                        <span>Submit Demo Registration</span>
+                        <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                          <path d="M2.5 11.5L11.5 2.5M11.5 2.5H4.5M11.5 2.5V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+                        </svg>
+                      </span>
+                    </button>
+                    <p class="demo-disclaimer">
+                      No data is sent or stored in this demo.
+                    </p>
+                  </div>
+                </form>
+
+                <!-- Success State (animated marigold check draws itself) -->
+                <div class="demo-success" id="demoSuccessState" hidden aria-live="polite">
+                  <div class="success-check-wrap" aria-hidden="true">
+                    <svg class="success-check-svg" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle
+                        cx="36"
+                        cy="36"
+                        r="31"
+                        fill="#F5A623"
+                        stroke="#0A3A40"
+                        stroke-width="3"
+                        class="success-circle"
+                      />
+                      <path
+                        d="M22 37.5L31.5 47L50 27"
+                        stroke="#08242A"
+                        stroke-width="5"
+                        stroke-linecap="square"
+                        stroke-linejoin="miter"
+                        class="success-tick"
+                      />
+                    </svg>
+                  </div>
+
+                  <h3 class="success-title">Demo registration complete.</h3>
+                  <p class="success-copy">
+                    Demo registration complete. In the live version your details will reach the organizing team.
+                  </p>
+
+                  <button
+                    type="button"
+                    class="btn btn--outline-lagoon btn--liquid"
+                    id="demoResetBtn"
+                    data-cursor="Reset"
+                  >
+                    <span class="btn-fill" aria-hidden="true"></span>
+                    <span class="btn-label">Fill again</span>
+                  </button>
+                </div>
+              </div>
+
+              <p class="organizer-note">
+                Organizers: to use your own Google Form, paste its link into <code>registration.formUrl</code> and its embed link into <code>registration.embedUrl</code> in <code>js/data.js</code>. This demo form is then replaced automatically.
+              </p>
+            </div>
+
+            <!-- B. REAL GOOGLE FORM MODE (shown automatically when embedUrl is set) -->
+            <div class="google-form-area" id="googleFormWrapper" hidden>
+              <div class="google-form-head">
+                <div>
+                  <h3 class="google-form-title">Official Registration Form</h3>
+                  <p class="google-form-sub">Fill out the form below to register for NEXOVATE'27.</p>
+                </div>
+                <a
+                  href="#"
+                  id="googleFormOpenLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--marigold btn--liquid"
+                  data-cursor="Open"
+                >
+                  <span class="btn-fill" aria-hidden="true"></span>
+                  <span class="btn-label">
+                    <span>Open form in new tab</span>
+                    <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                      <path d="M2.5 11.5L11.5 2.5M11.5 2.5H4.5M11.5 2.5V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+              <div class="google-form-card">
+                <iframe
+                  id="googleFormIframe"
+                  title="NEXOVATE'27 Registration Google Form"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  class="google-form-iframe"
+                >Loading form...</iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. FAQ SECTION (#F4FAF7 Soft Mint)
+         ==================================================================== -->
+    <section class="section section--soft" id="faq" aria-labelledby="faqHeading">
+      <div class="section-container">
+        <div class="faq-layout">
+          <div class="faq-intro">
+            <h2 class="section-heading reveal-text" id="faqHeading">
+              FAQ
+            </h2>
+            <p class="section-lead">
+              Quick answers about prizes, campus buses, food, and how to reach the organizing team.
+            </p>
+          </div>
+
+          <div class="faq-list" id="faqAccordion"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       5. LIGHT FOOTER (#E3F1EA Mint + Thick Lagoon Top Rule + Contacts)
+       ====================================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="section-container footer-top">
+      <div class="footer-brand">
+        <div class="footer-logos">
+          <span class="logo-chip logo-chip--footer-kec magnetic-target" data-magnetic-strength="0.16">
+            <img
+              src="assets/logos/kec.png"
+              alt="Kongu Engineering College"
+              width="864"
+              height="333"
+              loading="lazy"
+              decoding="async"
+              class="logo-img logo-img--kec"
+            />
+          </span>
+          <span class="logo-chip logo-chip--footer-sq magnetic-target" data-magnetic-strength="0.2">
+            <img
+              src="assets/logos/csda.png"
+              alt="CSDA"
+              width="200"
+              height="200"
+              loading="lazy"
+              decoding="async"
+              class="logo-img logo-img--square"
+            />
+          </span>
+          <span class="logo-chip logo-chip--footer-sq magnetic-target" data-magnetic-strength="0.2">
+            <img
+              src="assets/logos/cdcc.png"
+              alt="CDCC"
+              width="154"
+              height="154"
+              loading="lazy"
+              decoding="async"
+              class="logo-img logo-img--square"
+            />
+          </span>
+        </div>
+
+        <p class="footer-symp-name">NEXOVATE'27</p>
+        <p class="footer-dept" id="footerDeptName">Department of Computer Science and Design</p>
+        <p class="footer-address" id="footerAddress">Kongu Engineering College, Perundurai, Erode - 638 060</p>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3 class="footer-col-title">Organizing Clubs</h3>
+          <ul class="footer-info-list" id="footerClubsList"></ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Quick Links</h3>
+          <ul class="footer-links-list" id="footerLinksList"></ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Contact</h3>
+          <ul class="footer-info-list" id="footerContactsList"></ul>
+          <div class="footer-date-meta">
+            <span class="footer-meta-key">Event Date / Deadline</span>
+            <span class="footer-meta-val" id="footerDateValue">TBA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-container footer-bottom">
+      <span>&copy; 2027 NEXOVATE'27 &mdash; Kongu Engineering College</span>
+      <span>Department of Computer Science and Design &middot; CSDA &amp; CDCC</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       EVENT RULES DRAWER (Right panel on desktop, bottom sheet on mobile)
+       ====================================================================== -->
+  <div class="drawer-backdrop" id="rulesBackdrop" hidden aria-hidden="true"></div>
+  <aside
+    class="rules-drawer"
+    id="rulesDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerEventTitle"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="drawer-handle" aria-hidden="true"></div>
+    <div class="drawer-header">
+      <div class="drawer-header-meta">
+        <span class="drawer-category" id="drawerEventCategory">Technical</span>
+      </div>
+      <button
+        type="button"
+        class="drawer-close"
+        id="rulesDrawerClose"
+        aria-label="Close rules drawer"
+        data-cursor="Close"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <h2 class="drawer-title" id="drawerEventTitle">Event Name</h2>
+      <p class="drawer-summary" id="drawerEventSummary">Event summary</p>
+
+      <div class="drawer-chips" id="drawerEventChips"></div>
+
+      <div class="drawer-meta-grid">
+        <div class="drawer-meta-box">
+          <span class="drawer-meta-label">Team Size</span>
+          <span class="drawer-meta-value" id="drawerTeamSize">TBA</span>
+        </div>
+        <div class="drawer-meta-box">
+          <span class="drawer-meta-label">Contact</span>
+          <div class="drawer-contact-links" id="drawerContactLinks"></div>
+        </div>
+      </div>
+
+      <div class="drawer-rules-block">
+        <h3 class="drawer-rules-heading">Rules &amp; Guidelines</h3>
+        <ul class="drawer-rules-list" id="drawerRulesList"></ul>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <a
+        href="#register"
+        id="drawerRegisterBtn"
+        class="btn btn--marigold btn--liquid btn--full"
+        data-cursor="Register"
+      >
+        <span class="btn-fill" aria-hidden="true"></span>
+        <span class="btn-label">
+          <span>Register for this event</span>
+          <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2.5 11.5L11.5 2.5M11.5 2.5H4.5M11.5 2.5V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+          </svg>
+        </span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Allowed CDN Libraries ONLY: GSAP, ScrollTrigger, Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+
+  <!-- Site Configuration & Main Motion/UI Logic -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
