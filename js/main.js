@@ -554,6 +554,15 @@
         document.body.classList.remove("cursor-labeled");
       }
     });
+
+    // Clear floating label pill while scrolling so it never lingers over other UI
+    window.addEventListener(
+      "scroll",
+      () => {
+        document.body.classList.remove("cursor-labeled");
+      },
+      { passive: true }
+    );
   }
 
   /* ------------------------------------------------------------------------
@@ -781,6 +790,7 @@
       drawer.classList.add("is-open");
       backdrop.setAttribute("aria-hidden", "false");
       drawer.setAttribute("aria-hidden", "false");
+      document.body.classList.remove("cursor-labeled");
       document.body.classList.add("is-drawer-open");
       if (lenis) lenis.stop();
 
@@ -829,7 +839,7 @@
         drawer.style.transform = "";
         backdrop.setAttribute("aria-hidden", "true");
         drawer.setAttribute("aria-hidden", "true");
-        document.body.classList.remove("is-drawer-open");
+        document.body.classList.remove("is-drawer-open", "cursor-labeled");
         if (lenis) lenis.start();
 
         if (typeof afterClose === "function") {
